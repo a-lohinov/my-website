@@ -1,5 +1,5 @@
 import type { PortfolioImage } from "./portfolio-image";
-import { coverScreens as careCoursesScreens } from "./work/care-courses/assets";
+import { assets as careCoursesAssets, coverScreens as careCoursesScreens } from "./work/care-courses/assets";
 import { assets as mobilerizAssets, coverScreens as mobilerizScreens } from "./work/mobileriz/assets";
 
 export const email = "alex@lohinov.com";
@@ -24,7 +24,7 @@ export const about = [
 type Project = {
   name: string;
   href: string;
-  image?: PortfolioImage;
+  image: PortfolioImage;
   coverScreens?: readonly PortfolioImage[];
   scope: string;
   summary: string;
@@ -60,6 +60,7 @@ export const projects: readonly Project[] = [
   {
     name: "CareCourses",
     href: "/work/care-courses",
+    image: careCoursesAssets.studyDesk,
     coverScreens: careCoursesScreens,
     scope: "Training and progress tracking for care teams",
     summary: "Mobile lessons, course progress and team oversight",

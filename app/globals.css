@@ -263,45 +263,93 @@ body {
   display: block;
   container-type: inline-size;
   inline-size: 100%;
-  aspect-ratio: 430 / 952;
-  border-radius: 11.5% / 5.2%;
-  background: linear-gradient(145deg, #aeb6c5, #343a46 45%, #21242b 78%, #69727e);
-  box-shadow: 0 6px 20px #0006;
+  aspect-ratio: 732 / 1515;
+  background: url("/images/mobileriz/iphone-frame.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 14px #0007);
+}
+
+.portfolio-iphone::after {
+  /* Reuse the Dynamic Island and lens from the same calibrated frame image. */
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: inherit;
+  clip-path: inset(3.1% 40.35% 93.33% 40.15% round 999px);
+  pointer-events: none;
 }
 
 .iphone-viewport {
   position: absolute;
-  inset: 1.4% 3%;
+  inset: 1.6% 3.85% 1.55%;
   display: grid;
   grid-template-rows: 6% minmax(0, 1fr) 2%;
   overflow: hidden;
-  border-radius: 9.5% / 4.5%;
+  border-radius: 13% / 5.95%;
   background: #f7f7f7;
 }
 
 .iphone-status {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 12%;
+  padding-inline: 9.5%;
   color: #161616;
-  font: 600 5cqw / 1 system-ui, sans-serif;
+  font: 600 3.8cqw / 1 -apple-system, system-ui, sans-serif;
 }
 
-.iphone-island {
-  position: absolute;
-  inset: 23% 35% auto;
-  block-size: 53%;
-  border-radius: 999px;
-  background: #080808;
+.iphone-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+}
+
+.iphone-cellular {
+  inline-size: 4cqw;
+  block-size: 2.6cqw;
+  background: currentColor;
+  clip-path: polygon(
+    0 68%, 18% 68%, 18% 100%, 27% 100%, 27% 46%, 45% 46%,
+    45% 100%, 55% 100%, 55% 23%, 73% 23%, 73% 100%, 82% 100%,
+    82% 0, 100% 0, 100% 100%, 0 100%
+  );
+}
+
+.iphone-wifi {
+  inline-size: 3.7cqw;
+  block-size: 3cqw;
+  background: radial-gradient(
+    circle at 50% 100%,
+    currentColor 0 17%, transparent 19% 35%, currentColor 37% 48%,
+    transparent 50% 63%, currentColor 65% 79%, transparent 81%
+  );
+  clip-path: polygon(0 12%, 50% 100%, 100% 12%, 100% 0, 0 0);
 }
 
 .iphone-battery {
-  inline-size: 11%;
-  block-size: 25%;
-  border-radius: 1cqw;
-  background: #292929;
+  position: relative;
+  inline-size: 5.8cqw;
+  block-size: 2.85cqw;
+  border: 0.28cqw solid #16161670;
+  border-radius: 0.75cqw;
+}
+
+.iphone-battery::before,
+.iphone-battery::after {
+  position: absolute;
+  content: "";
+  background: currentColor;
+}
+
+.iphone-battery::before {
+  inset: 0.32cqw;
+  border-radius: 0.35cqw;
+}
+
+.iphone-battery::after {
+  inset: 23% auto 23% calc(100% + 0.45cqw);
+  inline-size: 0.45cqw;
+  border-radius: 0 0.25cqw 0.25cqw 0;
+  opacity: 0.6;
 }
 
 .iphone-content { overflow: hidden; }
@@ -317,8 +365,8 @@ body {
 .iphone-gesture {
   justify-self: center;
   align-self: center;
-  inline-size: 31%;
-  block-size: 24%;
+  inline-size: 33%;
+  block-size: 21%;
   border-radius: 999px;
   background: #282828;
 }

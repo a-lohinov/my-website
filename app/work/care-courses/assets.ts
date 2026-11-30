@@ -1,6 +1,12 @@
 import type { PortfolioImage } from "../../portfolio-image";
 
 export const assets = {
+  studyDesk: {
+    src: "/images/care-courses/study-desk.webp",
+    width: 1600,
+    height: 900,
+    alt: "",
+  },
   teamDashboard: {
     src: "/images/care-courses/team-dashboard.webp",
     width: 1223,

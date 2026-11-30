@@ -29,6 +29,7 @@ const study: CaseStudy = {
     { label: "Platform", value: "Responsive web" },
     { label: "Scope shown", value: "Lessons, course progress and team oversight" },
   ],
+  hero: assets.studyDesk,
   heroScreens: coverScreens,
   challenge: {
     title: "Make it easy to pick up where you left off.",

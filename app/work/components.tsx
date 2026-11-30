@@ -32,7 +32,7 @@ export type CaseStudy = {
   summary: string;
   description: string;
   metadata: readonly { label: string; value: string }[];
-  hero?: CaseImage;
+  hero: CaseImage;
   heroOverlay?: CaseImage;
   heroScreens?: readonly CaseImage[];
   stats?: { id: string; label: string; items: readonly CaseStat[]; note: string };
@@ -111,20 +111,18 @@ function CaseHero({ study }: { study: CaseStudy }) {
       </div>
       {study.heroScreens ? (
         <div className="case-hero-art case-hero-with-screens">
-          {study.hero && (
-            <Image
-              src={study.hero.src}
-              width={study.hero.width}
-              height={study.hero.height}
-              className="case-hero-backdrop"
-              alt=""
-              preload
-              unoptimized
-            />
-          )}
+          <Image
+            src={study.hero.src}
+            width={study.hero.width}
+            height={study.hero.height}
+            className="case-hero-backdrop"
+            alt=""
+            preload
+            unoptimized
+          />
           <CaseScreens images={study.heroScreens} priority />
         </div>
-      ) : study.hero && (
+      ) : (
         <div className={study.heroOverlay ? "case-hero-art case-hero-with-overlay" : "case-hero-art"}>
           <CaseMedia media={study.hero} priority />
           {study.heroOverlay && <CaseMedia media={study.heroOverlay} className="case-hero-overlay" />}

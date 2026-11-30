@@ -38,7 +38,7 @@ export default function Home() {
               <article className="project" key={name}>
                 <Link className="project-link" href={href} aria-label={`Read the ${name} case study`}>
                   <div className="project-cover">
-                    {image && <PortfolioArtwork image={image} decorative />}
+                    <PortfolioArtwork image={image} decorative />
                     {coverScreens && (
                       <div className="project-cover-screens">
                         {coverScreens.map((screen) => (
