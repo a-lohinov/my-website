@@ -1,6 +1,18 @@
 import type { CaseImage } from "../components";
 
 export const assets = {
+  productArchitecture: {
+    src: "/images/valorx/product-architecture.webp",
+    width: 2172,
+    height: 724,
+    alt: "Salesforce data connected to Wave Embedded and the Wave Browser Extension.",
+  },
+  coreWorkflow: {
+    src: "/images/valorx/core-workflow.webp",
+    width: 2172,
+    height: 724,
+    alt: "",
+  },
   heroGrid: {
     src: "/images/valorx/hero-grid.webp",
     width: 1600,

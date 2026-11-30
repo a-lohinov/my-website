@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CopyIcon } from "./icons";
+import { CopyIcon, OutlineCopyIcon } from "./icons";
 
 const messages = {
   copied: "Email address copied.",
   failed: "Couldn't copy the email address. You can select it in the contact section.",
 };
 
-export function CopyEmail({ email }: { email: string }) {
+export function CopyEmail({ email, showAddress = false }: { email: string; showAddress?: boolean }) {
   const [feedback, setFeedback] = useState<keyof typeof messages | null>(null);
   const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -29,17 +29,18 @@ export function CopyEmail({ email }: { email: string }) {
     reset.current = setTimeout(() => setFeedback(null), 2200);
   }
 
-  const label = feedback === "copied" ? "Copied" : feedback === "failed" ? "Couldn't copy" : email;
+  const defaultLabel = showAddress ? email : "Copy email";
+  const label = feedback === "copied" ? "Copied" : feedback === "failed" ? "Couldn't copy" : defaultLabel;
 
   return (
     <>
       <button
-        className="control copy-control"
+        className={showAddress ? "control copy-control copy-address" : "control copy-control"}
         type="button"
         aria-label={`Copy email address ${email}`}
         onClick={copyEmail}
       >
-        <CopyIcon />
+        {showAddress ? <CopyIcon /> : <OutlineCopyIcon />}
         <span aria-hidden="true">{label}</span>
       </button>
       <span className="visually-hidden" role="status">

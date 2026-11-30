@@ -1,6 +1,6 @@
 # ROXFIT source manifest
 
-All case-study imagery was sourced from the official ROXFIT website. The files below preserve the published interface artwork. Local copies trim transparent margins where present. The Race Calculator composition also trims a narrow strip of background at the right edge.
+The case-study imagery comes from the official ROXFIT website. Local copies trim transparent margins where present. The Race Calculator composition also trims a narrow strip of background at the right edge.
 
 | Local asset | Official original | Source page |
 | --- | --- | --- |
@@ -21,17 +21,6 @@ All case-study imagery was sourced from the official ROXFIT website. The files b
 | [`watch-queue.webp`](../public/images/roxfit/watch-queue.webp) | [Original asset](https://www.roxfit.app/assets/screens/watch-apple-sync-queue.png) | [ROXFIT](https://www.roxfit.app/guides/sync-apple-watch/) |
 | [`watch-delta.webp`](../public/images/roxfit/watch-delta.webp) | [Original asset](https://www.roxfit.app/assets/screens/watch-apple-race-delta.png) | [ROXFIT](https://www.roxfit.app/guides/sync-apple-watch/) |
 | [`watch-workout.webp`](../public/images/roxfit/watch-workout.webp) | [Original asset](https://www.roxfit.app/assets/019d0221-f420-775a-a414-3b6381e746b9.webp) | [ROXFIT](https://www.roxfit.app/guides/sync-apple-watch/) |
-
-## Public product figures
-
-| Figure on the case study | Public source |
-| --- | --- |
-| 600,000+ hybrid athletes | [ROXFIT’s website](https://www.roxfit.app/) |
-| 4.8 out of 5 and 4.8K ratings | [U.S. App Store listing](https://apps.apple.com/us/app/roxfit-hybrid-race-training/id6476465403) |
-| 100K+ Android downloads | [Google Play listing](https://play.google.com/store/apps/details?id=app.roxfit.app&hl=en_US) |
-| Released on iOS and Android | [ROXFIT’s download links](https://www.roxfit.app/) |
-
-Figures are product-level snapshots from the linked listings. The App Store description reports a higher athlete count than the website. The case study quotes the website’s figure and names that source.
 
 ## Design and feature references
 

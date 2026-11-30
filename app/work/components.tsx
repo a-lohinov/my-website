@@ -1,210 +1,266 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { CaseImageInspector } from "./image-inspector";
+import { ArrowIcon } from "../icons";
+import { imageAspect, PortfolioArtwork, type PortfolioImage } from "../portfolio-image";
+import { SiteFooter, SiteHeader } from "../site-shell";
+import { CaseImageLightbox } from "./case-image-lightbox";
+import { CaseVideo, type CaseVideoSource } from "./case-video";
+import "./case-study.css";
 
-export type CaseImage = { src: string; alt: string; width: number; height: number };
+export type CaseImage = PortfolioImage;
+type CaseMediaSource = CaseImage | CaseVideoSource;
+type CaseStat = { value: string; label: string; source: string; href: string };
 
-type CaseMediaSource = CaseImage | {
-  video: string;
-  webm?: string;
-  poster: CaseImage;
-  label: string;
-  captions?: { src: string; srcLang: string; label: string };
+type CaseDiagram = {
+  introduction: string;
+  illustration: CaseImage | readonly CaseImage[];
+  labels: readonly string[];
 };
 
-type Annotation = { title: string; text: string; x: number; y: number };
+type CaseDecision = {
+  id: string;
+  title: string;
+  description: string;
+  media: CaseMediaSource | readonly CaseImage[];
+  caption: string;
+};
 
-const fullSize = "(max-width: 1200px) 100vw, 1120px";
+export type CaseStudy = {
+  name: string;
+  productName: string;
+  summary: string;
+  description: string;
+  metadata: readonly { label: string; value: string }[];
+  hero?: CaseImage;
+  heroOverlay?: CaseImage;
+  heroScreens?: readonly CaseImage[];
+  stats?: { id: string; label: string; items: readonly CaseStat[]; note: string };
+  challenge: { title: string; description: string; image?: CaseImage; caption?: string };
+  architecture?: CaseDiagram;
+  workflow?: CaseDiagram;
+  decisions: readonly CaseDecision[];
+  outcome: { label?: string; title: string; description: string };
+  website?: { href: string; label: string };
+  next: { href: string; name: string };
+};
 
-export function CaseMedia({
-  media,
-  caption,
-  annotations,
-  className,
-  priority = false,
-  sizes = fullSize,
-  inspect,
-}: {
+function CaseMedia({ media, caption, className = "", priority = false, style }: {
   media: CaseMediaSource;
-  caption?: ReactNode;
-  annotations?: readonly Annotation[];
+  caption?: string;
   className?: string;
   priority?: boolean;
-  sizes?: string;
-  inspect?: string;
+  style?: CSSProperties;
 }) {
   return (
-    <figure className={className ? `case-media ${className}` : "case-media"}>
-      <div className="case-media-art case-media-frame">
+    <figure className={`case-media ${className}`} style={style}>
+      <div className="case-media-frame">
         {"video" in media ? (
-          <video
-            aria-label={media.label}
-            controls
-            playsInline
-            preload="none"
-            poster={media.poster.src}
-            width={media.poster.width}
-            height={media.poster.height}
-          >
-            {media.webm && <source src={media.webm} type="video/webm" />}
-            <source src={media.video} type="video/mp4" />
-            {media.captions && <track kind="captions" {...media.captions} />}
-            <a href={media.video}>Download the demonstration</a>
-          </video>
+          <CaseVideo media={media} />
         ) : (
-          <Image {...media} sizes={sizes} preload={priority} />
+          <CaseImageLightbox image={media}>
+            <PortfolioArtwork image={media} preload={priority} />
+          </CaseImageLightbox>
         )}
-        {annotations?.map(({ title, x, y }, index) => (
-          <span
-            aria-hidden="true"
-            className="case-pin"
-            key={title}
-            style={{ insetInlineStart: `${x}%`, insetBlockStart: `${y}%` } as CSSProperties}
-          >
-            {index + 1}
-          </span>
-        ))}
       </div>
-      {(caption || annotations?.length || inspect) ? (
-        <figcaption>
-          {annotations && (
-            <ol className="case-annotations">
-              {annotations.map(({ title, text }) => (
-                <li key={title}><strong>{title}</strong> {text}</li>
-              ))}
-            </ol>
-          )}
-          {caption}
-          {inspect && !("video" in media) && <CaseImageInspector image={media} title={inspect} />}
-        </figcaption>
-      ) : null}
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
 
-export function CaseHero({
-  name,
-  summary,
-  metadata,
-  image,
-  productName,
-  description,
-  visual,
-}: {
-  name: string;
-  summary: string;
-  metadata: readonly { label: string; value: string }[];
-  image: CaseImage;
-  productName?: string;
-  description?: string;
-  visual?: ReactNode;
+function CaseScreens({ images, caption, priority = false }: {
+  images: readonly CaseImage[];
+  caption?: string;
+  priority?: boolean;
 }) {
   return (
-    <section className="case-hero" aria-labelledby="case-title">
-      <div className="case-hero-copy">
-        <p className="case-kicker" data-enter>Selected work / Commercial project</p>
-        <h1 id="case-title" data-enter>{name}</h1>
-        {productName && <p className="case-product-name" data-enter>{productName}</p>}
-        <p className="case-hero-summary" data-enter>{summary}</p>
-        {description && <p className="case-hero-description" data-enter>{description}</p>}
-      </div>
-      <dl className="case-metadata" data-enter>
-        {metadata.map(({ label, value }) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
+    <figure className="case-media">
+      <div className="case-screen-group">
+        {images.map((image) => (
+          <CaseMedia
+            key={image.src}
+            media={image}
+            priority={priority}
+            style={{ "--screen-ratio": imageAspect(image) } as CSSProperties}
+          />
         ))}
-      </dl>
-      <div className="case-hero-image" data-enter>
-        {visual ?? <CaseMedia media={image} priority />}
       </div>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+function CaseHero({ study }: { study: CaseStudy }) {
+  return (
+    <section className="case-hero" aria-labelledby="case-title">
+      <p className="section-marker case-label">Selected work / Commercial project</p>
+      <div className="case-title-block">
+        <h1 id="case-title" className={study.name.length > 6 ? "case-title-long" : undefined}>{study.name}</h1>
+        <p>{study.productName}</p>
+      </div>
+      <div className="case-hero-details">
+        <div className="case-hero-copy">
+          <p className="case-hero-summary">{study.summary}</p>
+          <p className="case-hero-description">{study.description}</p>
+        </div>
+        <dl className="case-metadata">
+          {study.metadata.map(({ label, value }) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+      </div>
+      {study.heroScreens ? (
+        <div className="case-hero-art case-hero-with-screens">
+          {study.hero && (
+            <Image
+              src={study.hero.src}
+              width={study.hero.width}
+              height={study.hero.height}
+              className="case-hero-backdrop"
+              alt=""
+              preload
+              unoptimized
+            />
+          )}
+          <CaseScreens images={study.heroScreens} priority />
+        </div>
+      ) : study.hero && (
+        <div className={study.heroOverlay ? "case-hero-art case-hero-with-overlay" : "case-hero-art"}>
+          <CaseMedia media={study.hero} priority />
+          {study.heroOverlay && <CaseMedia media={study.heroOverlay} className="case-hero-overlay" />}
+        </div>
+      )}
     </section>
   );
 }
 
-export function CaseSection({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+function CaseSection({ id, label, diagram = false, children }: {
+  id: string;
+  label: string;
+  diagram?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <section className="case-section" id={id} aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`} className="section-title case-kicker">{label}</h2>
+    <section className={diagram ? "case-section case-diagram" : "case-section"} id={id} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="section-marker case-label">{label}</h2>
       {children}
     </section>
   );
 }
 
-export function CaseEditorial({ title, children }: { title: string; children: ReactNode }) {
+function CaseEditorial({ title, description }: { title: string; description: string }) {
   return (
     <div className="case-editorial">
-      <p className="case-statement">{title}</p>
-      <div className="case-copy">{children}</div>
+      <h3>{title}</h3>
+      <p>{description}</p>
     </div>
   );
 }
 
-export function CaseStats({ items }: {
-  items: readonly { value: string; label: string; source: string }[];
-}) {
+function CaseStats({ items }: { items: readonly CaseStat[] }) {
   return (
     <dl className="case-stats">
-      {items.map(({ value, label, source }) => (
+      {items.map(({ value, label, source, href }) => (
         <div key={label}>
           <dt>{label}</dt>
           <dd className="case-stat-value">{value}</dd>
-          <dd className="case-note">{source}</dd>
+          <dd className="case-stat-source"><a className="text-link" href={href}>{source}</a></dd>
         </div>
       ))}
     </dl>
   );
 }
 
-export function CaseDiagram({ title, items, sequence = false }: {
-  title: string;
-  items: readonly { label: string; description: string; href?: string }[];
-  sequence?: boolean;
-}) {
+function DiagramArtwork({ illustration }: { illustration: CaseDiagram["illustration"] }) {
+  if ("src" in illustration) {
+    return (
+      <Image
+        className="diagram-art"
+        src={illustration.src}
+        alt={illustration.alt}
+        width={illustration.width}
+        height={illustration.height}
+        unoptimized
+      />
+    );
+  }
   return (
-    <div className="case-diagram">
-      <h3>{title}</h3>
-      <ol className={sequence ? "case-nodes case-sequence" : "case-nodes"} role="list">
-        {items.map(({ label, description, href }) => (
-          <li key={label}>
-            {href ? <a className="text-link" href={href}>{label}</a> : <strong>{label}</strong>}
-            <p>{description}</p>
-          </li>
-        ))}
-      </ol>
+    <div className="diagram-art diagram-art-gallery">
+      {illustration.map((image) => <CaseMedia key={image.src} media={image} />)}
     </div>
   );
 }
 
-export function CaseGallery({ items, label }: {
-  items: readonly { title: string; description: string; media: CaseMediaSource }[];
-  label: string;
-}) {
+function Diagram({ diagram, numbered = false }: { diagram: CaseDiagram; numbered?: boolean }) {
+  const List = numbered ? "ol" : "ul";
+
   return (
-    <ul className="case-gallery" aria-label={label} role="list">
-      {items.map(({ title, description, media }) => (
-        <li key={title}>
-          <CaseMedia media={media} sizes="(max-width: 680px) 100vw, 360px" />
-          <h3>{title}</h3>
-          <p>{description}</p>
-        </li>
-      ))}
-    </ul>
+    <>
+      <p className="case-section-intro">{diagram.introduction}</p>
+      <DiagramArtwork illustration={diagram.illustration} />
+      <List className={numbered ? "diagram-labels diagram-steps" : "diagram-labels diagram-lanes"} role="list">
+        {diagram.labels.map((label, index) => (
+          <li key={label}>
+            {numbered && <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
+            {label}
+          </li>
+        ))}
+      </List>
+    </>
   );
 }
 
-export function CaseNavigation({ next }: {
-  next: { href: string; name: string; label?: string };
-}) {
+export function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
   return (
-    <nav className="case-navigation" aria-label="Project navigation">
-      <Link className="text-link case-back" href="/#selected-work">Back to selected work</Link>
-      <Link className="text-link case-next" href={next.href}>
-        <span>{next.label ?? "Next project"}</span>
-        {next.name}
-      </Link>
-    </nav>
+    <>
+      <SiteHeader caseStudy />
+      <main className="site-content case-study">
+        <CaseHero study={study} />
+        {study.stats && (
+          <CaseSection id={study.stats.id} label={study.stats.label}>
+            <CaseStats items={study.stats.items} />
+            <p className="case-note">{study.stats.note}</p>
+          </CaseSection>
+        )}
+        <CaseSection id="challenge" label="The challenge">
+          <CaseEditorial title={study.challenge.title} description={study.challenge.description} />
+          {study.challenge.image && <CaseMedia media={study.challenge.image} caption={study.challenge.caption} />}
+        </CaseSection>
+        {study.architecture && (
+          <CaseSection id="architecture" label="Product architecture" diagram>
+            <Diagram diagram={study.architecture} />
+          </CaseSection>
+        )}
+        {study.workflow && (
+          <CaseSection id="workflow" label="Core workflow" diagram>
+            <Diagram diagram={study.workflow} numbered />
+          </CaseSection>
+        )}
+        <CaseSection id="decisions" label="Design decisions">
+          <div className="case-decisions">
+            {study.decisions.map(({ id, title, description, media, caption }) => (
+              <article className="case-decision" id={id} key={id}>
+                <CaseEditorial title={title} description={description} />
+                {"src" in media || "video" in media
+                  ? <CaseMedia media={media} caption={caption} />
+                  : <CaseScreens images={media} caption={caption} />}
+              </article>
+            ))}
+          </div>
+        </CaseSection>
+        <CaseSection id="outcome" label={study.outcome.label ?? "Outcome"}>
+          <CaseEditorial {...study.outcome} />
+          {study.website && <p><a className="text-link" href={study.website.href}>{study.website.label}</a></p>}
+          <nav className="case-navigation" aria-label="Project navigation">
+            <Link className="text-link" href="/#selected-work">Back to selected work</Link>
+            <Link className="text-link case-next" href={study.next.href}>
+              <span>Next project</span>
+              <strong>{study.next.name}<ArrowIcon size={20} /></strong>
+            </Link>
+          </nav>
+        </CaseSection>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

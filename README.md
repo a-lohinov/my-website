@@ -2,8 +2,8 @@
 
 Run `npm install` and `npm run dev`, then open http://localhost:3000.
 
-Edit the provisional copy, work history, and social links in `app/portfolio.ts`. The two case studies are static previews. The original artwork from Paper is stored in `public/images`.
+Edit the homepage copy, work history, and social links in `app/portfolio.ts`. The case studies use a shared layout in `app/work/components.tsx`. Artwork from the design references is stored in `public/images/reference`.
 
-The footer uses Paper's NeuroNoise shader and displays the current time in Vilnius. The shader and animated greeting respect the system's reduced-motion preference.
+The footer ends with Paper's NeuroNoise shader. The shader and in-view video autoplay respect the system's reduced-motion preference.
 
 Run `npm run typecheck` to check TypeScript or `npm run build` to create a production build.

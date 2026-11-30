@@ -1,9 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/inter/wght.css";
+import localFont from "next/font/local";
 import "@fontsource-variable/geist-mono/wght.css";
-import "@fontsource/gasoek-one/400.css";
+import "@fontsource-variable/geist/wght.css";
 import "./globals.css";
+
+const referenceInter = localFont({
+  src: "./fonts/reference-inter.woff2",
+  weight: "100 900",
+  variable: "--reference-inter",
+  adjustFontFallback: false,
+});
+
+const referenceMono = localFont({
+  src: "./fonts/reference-geist-mono.woff2",
+  weight: "100 900",
+  variable: "--reference-mono",
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   title: "Alex Lohinov | Product designer and design engineer",
@@ -18,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${referenceInter.variable} ${referenceMono.variable}`}>
       <body>{children}</body>
     </html>
   );
