@@ -22,7 +22,7 @@ const referenceMono = localFont({
 
 export const metadata: Metadata = {
   title: "Alex Lohinov | Product designer and design engineer",
-  description: "The portfolio of Alex Lohinov, a product designer and design engineer based in Vilnius.",
+  description: "The portfolio of Alex Lohinov, a product designer and design engineer in Vilnius designing enterprise SaaS, data-intensive workflows and cross-platform products.",
   icons: { icon: "/images/logo.svg" },
 };
 

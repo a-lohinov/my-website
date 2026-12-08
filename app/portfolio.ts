@@ -11,13 +11,13 @@ export const socialLinks = [
 ] as const;
 
 export const intro =
-  "I'm Alex Lohinov, a product designer and design engineer based in Vilnius. I work on software for people who have a lot to get done, from Salesforce teams managing data to athletes preparing for race day.";
+  "I'm Alex Lohinov, a product designer and design engineer based in Vilnius. I design enterprise SaaS, data-intensive workflows and cross-platform products, turning complex business requirements into interfaces teams can rely on.";
 
 export const about = [
-  "I came to product design through software engineering. I'm drawn to complicated workflows and the small decisions that make them easier to use.",
-  "At Konexta, I designed Salesforce workflows for Valorx and contributed to the training and wearable setup experience at Roxfit. Working across those products taught me how much the context of use shapes the interface.",
-  "At OptiHint, I worked on the company website, tested product flows and created patterns the team could reuse across pages.",
-  "I like working through edge cases with engineers early. I prototype the interaction, write down what each state needs to communicate and stay involved as the design moves into code.",
+  "I came to product design through software engineering. Today I combine product thinking, interaction design, design systems and AI-assisted development to make complex work feel simple and to keep it scalable as a product grows.",
+  "At Konexta, I designed complex enterprise workflows for Valorx, a spreadsheet workspace on Salesforce: permissions, personal grid views and configuration recovery. For Roxfit, I designed cross-platform experiences across iOS and Apple Watch, from workout planning to wearable setup and result sync.",
+  "Also at Konexta, I designed Mobileriz, a mobile workspace for marketplace sellers, and CareCourses, a learning platform for care teams. Before that, at OptiHint, I designed the company website, validated product flows and established reusable patterns the team could build on.",
+  "I collaborate with engineers from the first sketch. I explore technical constraints early, define what every state needs to communicate and build functional prototypes, often with AI-assisted development, so ideas can be tested before they are specified.",
   "Outside client work, I'm building Bind, a workspace for saving links, images and references. Away from my desk, I make time for training and books, and I like writing about the films I watch.",
 ];
 

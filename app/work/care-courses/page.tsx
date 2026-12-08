@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PortfolioCaseStudy, type CaseStudy } from "../components";
+import { CareCoursesConstraintArt, CareCoursesGoalArt, CareCoursesModelArt, CareCoursesUsersArt, careCoursesTheme } from "./context-art";
 import { assets, coverScreens } from "./assets";
 
 const description = "A product design case study on mobile caregiver lessons and team training oversight in CareCourses.";
@@ -23,39 +24,106 @@ const study: CaseStudy = {
   name: "CARECOURSES",
   productName: "CareCourses by Workforce",
   summary: "Training that fits a caregiver’s shift.",
-  description: "CareCourses is a training platform for care teams. Caregivers can take lessons and exams on their phones, while administrators assign training and track completion across the team.",
+  description: "Mobile lessons for caregivers and progress tracking for administrators.",
   metadata: [
-    { label: "Audience", value: "Caregivers and agency administrators" },
+    { label: "Role", value: "Product designer" },
+    { label: "Scope", value: "Lessons, progress, team dashboard" },
     { label: "Platform", value: "Responsive web" },
-    { label: "Scope shown", value: "Lessons, course progress and team oversight" },
+    { label: "Status", value: "Live product" },
   ],
   hero: assets.studyDesk,
   heroScreens: coverScreens,
-  challenge: {
-    title: "Make it easy to pick up where you left off.",
-    description: "A caregiver may have time for one lesson between responsibilities. A manager needs to see who is on track and whose deadline is approaching. Both need a clear training status, at the scale of an individual lesson or an entire team.",
+  narrative: {
+    executive: {
+      problem: "Caregivers fit required training between shifts. Administrators need to spot who is behind before a deadline.",
+      role: "Product designer at Konexta. Designed mobile lessons, course progress and the team dashboard.",
+      result: "Released with mobile lessons, exams and team reporting.",
+    },
+    context: {
+      title: "Required training for care teams.",
+      description: "Agencies assign training. Caregivers complete it on their phones.",
+      theme: careCoursesTheme,
+      facts: [
+        { label: "Model", value: "B2B for care agencies", art: <CareCoursesModelArt /> },
+        { label: "Users", value: "Caregivers, administrators", art: <CareCoursesUsersArt /> },
+        { label: "Goal", value: "On-time training, early warnings", art: <CareCoursesGoalArt /> },
+        { label: "Constraint", value: "Short sessions, small screens", art: <CareCoursesConstraintArt /> },
+      ],
+    },
+    problem: {
+      title: "Make it easy to pick up where you left off.",
+      description: "A caregiver may have time for one lesson. A manager needs to see who is falling behind.",
+    },
+    exploration: {
+      title: "Two roles, two moments.",
+      tradeoffs: [
+        {
+          id: "lesson-controls",
+          question: "Where should lesson controls live?",
+          options: [
+            { title: "Controls per lesson format", status: "Rejected", description: "Each format would teach a new layout, which costs time in a short session." },
+            { title: "Overlay on the media", status: "Rejected", description: "Saves space, but covers content and is harder to reach one-handed." },
+            { title: "Fixed bottom bar", status: "Chosen", description: "Same controls in the same place for every format. Less room for media, nothing to relearn." },
+          ],
+        },
+        {
+          id: "caregiver-progress",
+          question: "How should a caregiver see progress?",
+          options: [
+            { title: "A single percentage", status: "Rejected", description: "Easy to read, but doesn’t say what to do next." },
+            { title: "Current module first", status: "Chosen", description: "The next module leads, followed by completed work and exam scores." },
+          ],
+        },
+        {
+          id: "team-view",
+          question: "How should administrators review the team?",
+          options: [
+            { title: "A list per course", status: "Rejected", description: "Answers how a course is doing, not who needs a reminder." },
+            { title: "A row per caregiver", status: "Chosen", description: "Initial and annual training side by side with due dates, because admins follow up with people." },
+          ],
+        },
+      ],
+    },
+    system: {
+      title: "States around a lesson and a deadline.",
+      cases: [
+        { title: "Interrupted lesson", description: "Resumes at the same module." },
+        { title: "Failed exam", description: "Previous scores stay visible." },
+        { title: "Approaching due date", description: "Shown next to progress." },
+        { title: "Two training tracks", description: "Initial and annual tracked apart." },
+      ],
+    },
+    validation: {
+      title: "Released. Signals worth tracking.",
+      description: "I have no usage data from the engagement.",
+      signals: [
+        { title: "On-time completion" },
+        { title: "Resumed lessons" },
+        { title: "Follow-up before due dates" },
+      ],
+    },
+    reflection: {
+      title: "What I would do differently.",
+      items: [
+        { title: "Test during a real shift break", description: "Short, noisy moments change what works." },
+        { title: "Make accessibility the default", description: "Larger type and captions for every caregiver." },
+      ],
+    },
   },
   decisions: [
     {
       id: "mobile-lessons",
       title: "Keep lesson controls in a familiar place.",
-      description: "The mobile lesson layouts give the media room to breathe. The controls for playback, marking a lesson done and navigating stay along the bottom as the lesson format changes.",
+      description: "Playback, Mark as done and navigation stay at the bottom in every lesson format.",
       media: [assets.lessonVideo, assets.lessonImage],
-      caption: "Two mobile lesson layouts exported from the Workforce design file.",
     },
     {
       id: "training-progress",
       title: "Give each role the progress it needs.",
-      description: "The course view surfaces the current module, completed work and scores across attempts. The team dashboard puts each caregiver’s initial and annual training side by side, with progress bars and due dates for quick follow-up.",
+      description: "Caregivers see the next module first. Administrators see initial and annual training with due dates.",
       media: [assets.courseProgress, assets.teamDashboard],
-      caption: "A course progress frame from Figma alongside the published team dashboard.",
     },
   ],
-  outcome: {
-    label: "Product in use",
-    title: "From lesson completion to team oversight.",
-    description: "The released platform supports mobile lessons, exams and team reporting. The screens shown here pair individual frames from the Workforce design file with a view of the published product.",
-  },
   website: { href: "https://www.care-courses.com/", label: "CareCourses official website" },
   next: { href: "/work/valorx", name: "Valorx" },
 };
