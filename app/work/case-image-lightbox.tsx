@@ -1,47 +1,38 @@
-"use client";
-
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@ui-sdk/react/dialog";
+import type { CSSProperties, ReactNode } from "react";
 import { imageAspect, PortfolioArtwork } from "../portfolio-image";
 import type { CaseImage } from "./components";
 
 export function CaseImageLightbox({ image, children }: { image: CaseImage; children: ReactNode }) {
-  const trigger = useRef<HTMLButtonElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
-
-  function openImage() {
-    const modal = dialog.current;
-    if (!modal) return;
-
-    modal.showModal();
-    setOpen(true);
-  }
-
   return (
-    <>
-      <button
+    <Dialog modal closeOnOutsidePress>
+      <DialogTrigger
         className="case-image-trigger"
-        ref={trigger}
-        type="button"
         aria-label={`Enlarge image: ${image.alt}`}
-        aria-haspopup="dialog"
-        onClick={openImage}
       >
         {children}
-      </button>
-      <dialog
+      </DialogTrigger>
+      <DialogBackdrop className="case-image-backdrop" />
+      <DialogContent
         className="case-image-dialog"
-        ref={dialog}
-        aria-label={image.alt}
+        initialFocus="content"
         style={{ "--image-aspect": imageAspect(image) } as CSSProperties}
-        onClick={() => dialog.current?.close()}
-        onClose={() => {
-          setOpen(false);
-          trigger.current?.focus({ preventScroll: true });
-        }}
       >
-        {open && <PortfolioArtwork image={image} />}
-      </dialog>
-    </>
+        <DialogTitle className="visually-hidden">{image.alt}</DialogTitle>
+        <DialogClose className="case-image-close" aria-label="Close enlarged image">
+          <PortfolioArtwork image={image} decorative />
+          <svg className="case-image-close-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="m4 4 8 8m0-8-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </DialogClose>
+      </DialogContent>
+    </Dialog>
   );
 }

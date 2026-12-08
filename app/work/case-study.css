@@ -201,55 +201,63 @@
   line-height: 21px;
 }
 
-.case-image-trigger {
+.case-image-trigger,
+.case-image-close {
   display: block;
   inline-size: 100%;
+  block-size: auto;
   padding: 0;
   border: 0;
   border-radius: inherit;
   background: none;
-  cursor: zoom-in;
 }
 
-.case-image-trigger:focus-visible {
+.case-image-trigger { cursor: zoom-in; }
+
+.case-image-close {
+  position: relative;
+  cursor: zoom-out;
+}
+
+:is(.case-image-trigger, .case-image-close):focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
-html:has(.case-image-dialog[open]) { overflow: hidden; }
+.case-image-backdrop { background: rgb(0 0 0 / 90%); }
 
 .case-image-dialog {
   --lightbox-padding: clamp(12px, 4vw, 48px);
-  position: fixed;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: none;
-  max-block-size: none;
-  margin: 0;
-  padding: var(--lightbox-padding);
+  display: block;
+  inline-size: min(
+    calc(100% - 2 * var(--lightbox-padding)),
+    calc((100dvh - 2 * var(--lightbox-padding)) * var(--image-aspect))
+  );
+  max-block-size: calc(100dvh - 2 * var(--lightbox-padding));
+  padding: 0;
   border: 0;
+  border-radius: var(--radius);
   background: transparent;
-  cursor: zoom-out;
+  box-shadow: none;
 }
 
-.case-image-dialog:modal {
-  display: grid;
-  grid: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  overflow: hidden;
-  overscroll-behavior: contain;
-  outline: none;
-}
-
-.case-image-dialog::backdrop { background: rgb(0 0 0 / 90%); }
-
-.case-image-dialog > :is(img, .portfolio-iphone) {
-  inline-size: min(100%, calc((100dvh - 2 * var(--lightbox-padding)) * var(--image-aspect)));
+.case-image-close > img {
+  inline-size: 100%;
   block-size: auto;
+  border-radius: inherit;
 }
 
-.case-image-dialog > img { border-radius: var(--radius); }
+.case-image-close-icon {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #fff;
+}
 
 .case-section { scroll-margin-block-start: 24px; }
 .case-section:not(.case-diagram) > .case-label { min-block-size: 21px; }

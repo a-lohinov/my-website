@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import { CopyIcon, OutlineCopyIcon } from "./icons";
 
@@ -34,15 +35,15 @@ export function CopyEmail({ email, showAddress = false }: { email: string; showA
 
   return (
     <>
-      <button
+      <Button
         className={showAddress ? "control copy-control copy-address" : "control copy-control"}
-        type="button"
-        aria-label={`Copy email address ${email}`}
+        aria-label={showAddress ? `Copy ${email}` : "Copy email"}
         onClick={copyEmail}
+        pendingAnnouncement="Copying email address"
       >
         {showAddress ? <CopyIcon /> : <OutlineCopyIcon />}
         <span aria-hidden="true">{label}</span>
-      </button>
+      </Button>
       <span className="visually-hidden" role="status">
         {feedback && messages[feedback]}
       </span>

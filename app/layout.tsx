@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import "@fontsource-variable/geist-mono/wght.css";
 import "@fontsource-variable/geist/wght.css";
+import "@ui-sdk/core/web.css";
 import "./globals.css";
 
 const referenceInter = localFont({
