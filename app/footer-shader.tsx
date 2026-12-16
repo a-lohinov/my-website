@@ -4,12 +4,12 @@ import { NeuroNoise } from "@paper-design/shaders-react";
 import { type ComponentRef, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "./use-reduced-motion";
 
-const initialFrame = 12072.699999988079;
+const initialFrame = 380140.2;
 const loopDuration = 18_000;
 const frameRange = 5400;
 const shaderColors = {
   background: "#00000000",
-  highlight: "#FFFFFF",
+  highlight: "#EEEEEE",
 };
 
 export function FooterShader() {

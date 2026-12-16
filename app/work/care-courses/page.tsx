@@ -7,7 +7,7 @@ const description = "A product design case study on mobile caregiver lessons and
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lohinov.com"),
-  title: "CareCourses product design case study | Alex Lohinov",
+  title: "CareCourses product design case study | Oleksandr Lohinov",
   description,
   alternates: { canonical: "/work/care-courses" },
   openGraph: {
@@ -22,9 +22,12 @@ export const metadata: Metadata = {
 
 const study: CaseStudy = {
   name: "CARECOURSES",
-  productName: "CareCourses by Workforce",
+  productName: "CareCourses",
   summary: "Training that fits a caregiver’s shift.",
   description: "Mobile lessons for caregivers and progress tracking for administrators.",
+  path: "/work/care-courses",
+  services: ["Responsive web design", "Mobile UX", "Dashboard design"],
+  overview: "I designed CareCourses for caregivers who study between shifts and managers who track team progress. Caregivers can resume a lesson on their phone, while managers can see which courses are due and who needs support.",
   metadata: [
     { label: "Role", value: "Product designer" },
     { label: "Scope", value: "Lessons, progress, team dashboard" },

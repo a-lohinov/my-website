@@ -7,7 +7,7 @@ const description = "Product design case study for ROXFIT: workout planning, App
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lohinov.com"),
-  title: "ROXFIT product design case study | Alex Lohinov",
+  title: "ROXFIT product design case study | Oleksandr Lohinov",
   description,
   alternates: { canonical: "/work/roxfit" },
   openGraph: {
@@ -25,6 +25,9 @@ const study: CaseStudy = {
   productName: "Roxfit",
   summary: "Plan on the phone. Train from the wrist.",
   description: "I designed how a training session moves between iPhone and Apple Watch.",
+  path: "/work/roxfit",
+  services: ["Mobile app design", "Watch interface design", "Interaction design"],
+  overview: "I designed the experience of planning a workout on an iPhone, starting it on an Apple Watch and syncing the results back to the phone. The key was making each handoff clear, especially when an athlete has only a moment to glance at their wrist.",
   metadata: [
     { label: "Role", value: "Product designer" },
     { label: "Scope", value: "Planning, watch setup, completion" },

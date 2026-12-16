@@ -1,0 +1,30 @@
+.case-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+  container-type: size;
+  overflow: hidden;
+}
+
+.cover-print {
+  position: relative;
+  width: min(100cqw, 80cqh);
+  aspect-ratio: 4 / 5;
+}
+
+.case-hero .cover-print { width: max(100cqw, 80cqh); }
+.case-cover img { object-fit: cover; }
+
+/* Keep the plain lower bezel aligned to the photograph at both fit sizes. */
+.cover-print:is([data-project="valorx"], [data-project="care-courses"])::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  background: #101013;
+}
+
+.cover-print[data-project="valorx"]::after { top: 52.3%; height: 1.8%; }
+.cover-print[data-project="care-courses"]::after { top: 51.4%; height: 1.5%; }

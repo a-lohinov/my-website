@@ -1,6 +1,11 @@
 import type { CaseImage } from "../components";
 
 export const assets = {
+  events: { src: "/images/roxfit/events.png", width: 1056, height: 586, alt: "Live race events and station times" },
+  results: { src: "/images/roxfit/results.png", width: 1056, height: 1040, alt: "Finish time, rank and performance by station" },
+  goal: { src: "/images/roxfit/goal.png", width: 1056, height: 1040, alt: "London race goal and recommended station targets" },
+  intervals: { src: "/images/roxfit/intervals.png", width: 1056, height: 600, alt: "Sled and run interval workout" },
+  wearables: { src: "/images/roxfit/wearables.png", width: 983, height: 625, alt: "Run and sled push timing on two sports watches" },
   homeWorkout: {
     src: "/images/roxfit/home-workout.webp",
     width: 1400,

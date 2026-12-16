@@ -17,13 +17,13 @@ export const assets = {
     src: "/images/care-courses/lesson-video.webp",
     width: 780,
     height: 1624,
-    alt: "Workforce mobile lesson with a caregiver video, playback and progress controls",
+    alt: "CareCourses mobile lesson with a caregiver video, playback and progress controls",
   },
   lessonImage: {
     src: "/images/care-courses/lesson-image.webp",
     width: 780,
     height: 1624,
-    alt: "Workforce mobile lesson with a caregiver photograph and lesson controls",
+    alt: "CareCourses mobile lesson with a caregiver photograph and lesson controls",
   },
   courseProgress: {
     src: "/images/care-courses/course-progress.webp",

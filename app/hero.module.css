@@ -1,0 +1,89 @@
+.marker { width: min(31vw, 64vh); color: #fff; }
+.marker svg { display: block; width: 100%; overflow: visible; }
+@keyframes bleed { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .drip { animation: bleed 600ms ease-out backwards; animation-delay: inherit; }
+  .marker path:not(.drip) {
+    stroke-dasharray: 1;
+    animation: write 180ms linear backwards;
+    animation-delay: inherit;
+  }
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  pointer-events: none;
+  --x: 0;
+  --y: 0;
+}
+
+.scene svg {
+  position: absolute;
+  translate: -50% -50%;
+  transform: rotate(var(--angle));
+  pointer-events: none;
+}
+
+.scene image { pointer-events: visiblePainted; }
+
+.receipt { left: 24%; top: 33%; width: min(14vw, 26vh); --angle: 14deg; --depth: -0.5; }
+.disc { left: 17%; top: 59%; width: min(24vw, 48vh); --angle: -14deg; --depth: 0.6; }
+.card { left: 27%; top: 78%; width: min(10vw, 19vh); --angle: 32deg; --depth: 1.2; }
+.spikes { left: 84%; top: 63%; width: min(25vw, 50vh); --angle: 16deg; --depth: -0.7; }
+.sign { left: 79%; top: 33%; width: min(21vw, 40vh); --angle: 12deg; --depth: 0.45; }
+.cube { left: 73%; top: 68%; width: min(12vw, 23vh); --angle: -18deg; --depth: 1; }
+
+@keyframes float {
+  from { translate: -50% calc(-50% - 1.4vmin); rotate: -3deg; }
+  to { translate: -50% calc(-50% + 1.4vmin); rotate: 3deg; }
+}
+
+@keyframes arrive {
+  from { opacity: 0; scale: 0.55; }
+  70% { opacity: 1; scale: 1.045; }
+  to { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene svg:nth-child(1) { --delay: 280ms; --period: 4.2s; }
+  .scene svg:nth-child(2) { --delay: 420ms; --period: 3.6s; }
+  .scene svg:nth-child(3) { --delay: 0ms; --period: 3.8s; }
+  .scene svg:nth-child(4) { --delay: 140ms; --period: 4.6s; }
+  .scene svg:nth-child(5) { --delay: 560ms; --period: 2.9s; }
+  .scene svg:nth-child(6) { --delay: 700ms; --period: 3.2s; }
+
+
+
+  .scene svg {
+    --drift: var(--period) ease-in-out calc(var(--depth) * -3s - 3s) infinite alternate;
+    animation: float var(--drift), arrive 620ms ease-out var(--delay) backwards;
+    transition: transform 360ms cubic-bezier(.18,.7,.25,1);
+    transform: perspective(680px)
+      translate3d(calc(var(--x) * var(--depth) * 4.5vmin), calc(var(--y) * var(--depth) * 4.5vmin), var(--lift, 0px))
+      rotateX(calc(var(--y) * var(--depth) * -28deg))
+      rotateY(calc(var(--x) * var(--depth) * 34deg))
+      rotateZ(calc(var(--angle) + var(--turn, 0deg)));
+  }
+
+  .scene svg:hover { --lift: 84px; --turn: -8deg; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .marker { width: min(80vw, 40vh); }
+  .receipt { left: 44%; top: 22%; width: min(20vw, 12vh); }
+  .disc { left: 25%; top: 26%; width: min(38vw, 22vh); }
+  .card { left: 73%; top: 25%; width: min(21vw, 13vh); --angle: 4deg; }
+  .spikes { left: 75%; top: 77%; width: min(41vw, 24vh); }
+  .sign { left: 51%; top: 80%; width: min(37vw, 22vh); --angle: -12deg; }
+  .cube { left: 23%; top: 75%; width: min(24vw, 15vh); --angle: 12deg; }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
+  .receipt { top: 24%; width: 9vh; }
+  .disc { top: 27%; width: 18vh; }
+  .card { top: 26%; width: 11vh; }
+  .marker { width: min(80vw, 32vh); }
+}

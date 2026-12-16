@@ -7,7 +7,7 @@ const description = "Product design case study for Valorx Wave: permissions, per
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lohinov.com"),
-  title: "Valorx Wave enterprise product design | Alex Lohinov",
+  title: "Valorx Wave enterprise product design | Oleksandr Lohinov",
   description,
   alternates: { canonical: "/work/valorx" },
   openGraph: {
@@ -25,6 +25,9 @@ const study: CaseStudy = {
   productName: "Valorx Wave",
   summary: "Making shared Salesforce grids safe to personalise, publish and restore.",
   description: "I designed Wave’s configuration layer: access, personal grids and recovery.",
+  path: "/work/valorx",
+  services: ["Enterprise UX", "Data visualization", "Interaction design"],
+  overview: "I designed how Salesforce teams manage shared grids in Valorx Wave. People can save a personal view without changing what their teammates see. Administrators can set permissions before publishing and resolve conflicts when restoring a backup.",
   metadata: [
     { label: "Role", value: "Product designer" },
     { label: "Scope", value: "Permissions, personal grids, restore" },
@@ -150,6 +153,7 @@ const study: CaseStudy = {
       media: recordings.restoreGrid,
     },
   ],
+  website: { href: "https://www.valorx.com/", label: "Valorx official website" },
   next: { href: "/work/roxfit", name: "Roxfit" },
 };
 

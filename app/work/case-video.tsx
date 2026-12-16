@@ -77,7 +77,7 @@ export function CaseVideo({ media }: { media: CaseVideoSource }) {
       {media.webm && <source src={media.webm} type="video/webm" />}
       <source src={media.video} type="video/mp4" />
       {media.captions && <track kind="captions" {...media.captions} />}
-      <a href={media.video}>Download the demonstration</a>
+      <a download href={media.video}>Download the demonstration</a>
     </video>
   );
 }

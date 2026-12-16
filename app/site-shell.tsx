@@ -1,21 +1,49 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FooterShader } from "./footer-shader";
-import { KyivTime } from "./kyiv-time";
-import { email, socialLinks } from "./portfolio";
+import { GitHubIcon, LinkedInIcon, XIcon } from "./icons";
+import { email } from "./portfolio";
 
 export function SiteHeader({ caseStudy = false }: { caseStudy?: boolean }) {
   const home = caseStudy ? "/" : "";
+  const initial = caseStudy ? "selected-work" : "home";
+  const [active, setActive] = useState(initial);
+
+  useEffect(() => {
+    const sections = ["selected-work", "about", "contact"].map(id => document.getElementById(id));
+
+    function update() {
+      const threshold = window.innerHeight * 0.4;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = sections.findLast(section => section && section.getBoundingClientRect().top <= threshold);
+      setActive(atEnd || current?.id === "contact" ? "" : current?.id ?? initial);
+    }
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [initial]);
+
+  const current = (id: string) => active === id ? "location" : undefined;
 
   return (
     <header className="site-header">
-      <Link href="/" aria-label="Alex Lohinov home">
-        <Image src="/images/logo.svg" width={24} height={24} alt="" />
-      </Link>
-      <nav className="header-links" aria-label="Page navigation">
-        <Link className="text-link" href={`${home}#selected-work`}>Work</Link>
-        <Link className="text-link" href={`${home}#about`}>About</Link>
-        <Link className="text-link header-contact" href={`${home}#contact`}>Contact</Link>
+      <nav aria-label="Page navigation">
+        <div>
+          <Link aria-current={current("home")} href={`${home}#home`}>Home</Link>
+          <Link aria-current={current("selected-work")} href={`${home}#selected-work`}>Works</Link>
+          <Link aria-current={current("about")} href={`${home}#about`}>About</Link>
+        </div>
+        <div><a target="_blank" rel="noopener noreferrer" href={`mailto:${email}`}>Contact</a></div>
       </nav>
     </header>
   );
@@ -23,23 +51,20 @@ export function SiteHeader({ caseStudy = false }: { caseStudy?: boolean }) {
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="site-content footer-details">
-        <div className="footer-identity">
-          <p>Alex Lohinov</p>
-          <p>Product designer, design engineer</p>
+    <footer className="site-footer" id="contact">
+      <div className="contact">
+        <h2>Have a project in mind?</h2>
+        <div className="contact-actions">
+          <a target="_blank" rel="noopener noreferrer" href={`mailto:${email}`}>Contact me</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/alex-lohinov/" aria-label="LinkedIn"><LinkedInIcon /></a>
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/a-lohinov" aria-label="GitHub"><GitHubIcon /></a>
+          <a target="_blank" rel="noopener noreferrer" href="https://x.com/reixxiie" aria-label="X"><XIcon /></a>
         </div>
-        <div className="footer-group">
-          <h2>Contacts</h2>
-          <a className="text-link" href={`mailto:${email}`}>{email}</a>
-        </div>
-        <KyivTime />
-        <div className="footer-group">
-          <h2>Social</h2>
-          <ul role="list">
-            {socialLinks.map(({ name, href }) => <li key={name}><a className="text-link" href={href}>{name}</a></li>)}
-          </ul>
-        </div>
+      </div>
+      <div className="footer-details">
+        <span>©2026</span>
+        <a target="_blank" rel="noopener noreferrer" href={`mailto:${email}`}>{email}</a>
+        <span>50.4501° N, 30.5234° E</span>
       </div>
       <FooterShader />
     </footer>

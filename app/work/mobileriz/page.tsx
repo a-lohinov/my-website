@@ -7,7 +7,7 @@ const description = "A product design case study on Mobileriz, a mobile workspac
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lohinov.com"),
-  title: "Mobileriz product design case study | Alex Lohinov",
+  title: "Mobileriz product design case study | Oleksandr Lohinov",
   description,
   alternates: { canonical: "/work/mobileriz" },
   openGraph: {
@@ -25,6 +25,9 @@ const study: CaseStudy = {
   productName: "Mobileriz",
   summary: "One mobile workspace for sellers across marketplaces.",
   description: "Orders, stock and sales from Trendyol, Hepsiburada and Çiçeksepeti in one app.",
+  path: "/work/mobileriz",
+  services: ["Mobile app design", "Data visualization", "Interaction design"],
+  overview: "I designed a mobile workspace for sellers managing orders across Trendyol, Hepsiburada and Çiçeksepeti. Sellers can compare sales, check stock and open an order that needs attention without switching between marketplace apps.",
   metadata: [
     { label: "Role", value: "Product designer" },
     { label: "Scope", value: "Dashboard, catalog, orders" },

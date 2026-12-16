@@ -1,105 +1,55 @@
+import { ProjectCover } from "./project-cover";
+import { Hero } from "./hero";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { CopyEmail } from "./copy-email";
-import { Greeting } from "./greeting";
-import { ArrowIcon, GitHubIcon, LinkedInIcon, XIcon } from "./icons";
-import { about, email, experience, intro, projects, socialLinks } from "./portfolio";
-import { imageAspect, PortfolioArtwork } from "./portfolio-image";
+import { projects, services } from "./portfolio";
 import { SiteFooter, SiteHeader } from "./site-shell";
-
-const socialIcons = { LinkedIn: LinkedInIcon, GitHub: GitHubIcon, X: XIcon };
-const halfWidthImage = "(max-width: 680px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 52px), 548px";
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main className="site-content">
-        <section className="intro" aria-labelledby="intro-title">
-          <Greeting />
-          <p>{intro}</p>
-          <div className="intro-actions">
-            <CopyEmail email={email} showAddress />
-            {socialLinks.map(({ name, href }) => {
-              const Icon = socialIcons[name];
-              return <a className="control icon-control" key={name} href={href} aria-label={name}><Icon /></a>;
-            })}
-          </div>
+      <main className="portfolio" id="home">
+        <Hero />
+
+        <section className="works" id="selected-work" aria-label="Works">
+          {projects.map(({ slug, name }) => (
+            <Link key={slug} aria-label={name} href={`/work/${slug}`}>
+              <ProjectCover path={`/work/${slug}`} />
+              <span className="project-name">{name}</span>
+            </Link>
+          ))}
         </section>
 
-        <section className="home-section" id="selected-work" aria-labelledby="work-title" tabIndex={-1}>
-          <div className="work-heading">
-            <h2 className="section-marker" id="work-title">Selected work</h2>
-            <span className="project-count">{String(projects.length).padStart(2, "0")} projects</span>
+        <div className="profile" id="about">
+          <div className="bio">
+            <section>
+              <h2>About me</h2>
+              <p>I’m Oleksandr, a product designer based in Ukraine. I’ve spent the past three years designing software for people who work with data, from sales teams managing Salesforce records to sellers tracking orders across three marketplaces.</p>
+              <p>At Konexta, I worked on more than 15 projects and mentored three designers. I use Figma and code to test ideas with engineers, from how a filter works on a phone to how a sales team saves a custom view.</p>
+            </section>
+            <section>
+              <h2>Services</h2>
+              <ul>{services.map(service => <li key={service}>{service}</li>)}</ul>
+            </section>
+            <section>
+              <h2>Experience</h2>
+              <div className="experience">
+                <p>2025 - 2026: Product Designer <a target="_blank" rel="noopener noreferrer" className="text-link" href="https://www.konexta.agency/">@Konexta Agency</a></p>
+                <p>2024 - 2025: UI/UX Designer <a target="_blank" rel="noopener noreferrer" className="text-link" href="https://optihint.com/">@OptiHint</a></p>
+              </div>
+            </section>
           </div>
-          <div className="projects">
-            {projects.map(({ name, href, image, coverScreens, scope, summary, categories }) => (
-              <article className="project" key={name}>
-                <Link className="project-link" href={href} aria-label={`Read the ${name} case study`}>
-                  <div className="project-cover">
-                    <PortfolioArtwork image={image} decorative />
-                    {coverScreens && (
-                      <div className="project-cover-screens">
-                        {coverScreens.map((screen) => (
-                          <span key={screen.src} style={{ "--screen-ratio": imageAspect(screen) } as CSSProperties}>
-                            <PortfolioArtwork image={screen} decorative />
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <div className="project-copy">
-                    <div className="project-heading"><h3>{name}</h3><ArrowIcon /></div>
-                    <p className="project-scope">{scope}</p>
-                    <p>{summary}</p>
-                  </div>
-                </Link>
-                <ul className="project-categories" aria-label="Project disciplines" role="list">
-                  {categories.map((category) => <li key={category}>{category}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="home-section" id="about" aria-labelledby="about-title" tabIndex={-1}>
-          <h2 className="section-marker" id="about-title">About</h2>
-          <div className="about-layout">
+          <div className="id-card">
             <Image
-              className="about-image"
-              src="/images/reference/about.jpg"
-              width={1080}
-              height={811}
-              alt="A brick-built designer at a desk surrounded by plants"
-              sizes={halfWidthImage}
-              unoptimized
+              src="/images/portfolio/designer-id.png"
+              alt="Oleksandr Lohinov, Product Designer — SaaS and design systems"
+              width={1586}
+              height={992}
+              sizes="(max-width: 760px) 100vw, 50vw"
             />
-            <div className="about-copy">
-              {about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </div>
           </div>
-        </section>
-
-        <section className="home-section" aria-labelledby="experience-title">
-          <h2 className="section-marker" id="experience-title">Experience</h2>
-          <ul className="experience-list" role="list">
-            {experience.map(({ name, mark, role, dates }) => (
-              <li className="experience-row" key={name}>
-                <div className="company-name"><Image src={mark} width={36} height={36} alt="" unoptimized />{name}</div>
-                <div className="experience-details"><span>{role}</span><span>{dates}</span></div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="home-section contact" id="contact" aria-labelledby="contact-title" tabIndex={-1}>
-          <h2 id="contact-title">Have a product in mind? Let's talk.</h2>
-          <div className="contact-row">
-            <a className="text-link contact-email" href={`mailto:${email}`}>{email}</a>
-            <CopyEmail email={email} />
-          </div>
-        </section>
+        </div>
       </main>
       <SiteFooter />
     </>
